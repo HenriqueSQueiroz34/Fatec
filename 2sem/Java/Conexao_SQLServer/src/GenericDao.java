@@ -10,7 +10,7 @@ public class GenericDao {
     
     public Connection getConn() throws ClassNotFoundException, SQLException{
         String host = "localhost"; // IP máquina do server
-        String dbName = "Delivery"; // DB name
+        String dbName = "ex9"; // DB name
         String user = "sa"; // Username
         String senha = "T*e33l555ef33333"; // Senha do User
         

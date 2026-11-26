@@ -107,9 +107,7 @@ public class Methods {
         
         Votos[] v1 = new Votos[5];
         Votos[] v2 = new Votos[5];
-        Votos[] aux = new Votos[1];
-        
-        aux[0] = new Votos();
+        Votos aux = new Votos();
         
         for (int i=0;i<5;i++){
             v1[i] = new Votos();
@@ -122,37 +120,19 @@ public class Methods {
         for (int i=0;i<5;i++){
             for (int a=i+1;a<5;a++){
                 if (v1[i].numero > v1[a].numero){
-                    aux[0].numero = v1[i].numero;
-                    aux[0].nome = v1[i].nome;
-                    aux[0].cand = v1[i].cand;
-                    aux[0].secao = v1[i].secao;
+                    aux = v1[i];
                     
-                    v1[i].numero = v1[a].numero;
-                    v1[i].nome = v1[a].nome;
-                    v1[i].cand = v1[a].cand;
-                    v1[i].secao = v1[a].secao;
+                    v1[i] = v1[a];
                     
-                    v1[a].numero = aux[0].numero;
-                    v1[a].nome = aux[0].nome;
-                    v1[a].cand = aux[0].cand;
-                    v1[a].secao = aux[0].secao;
+                    v1[a] = aux;
                 }
                 
                 if (v2[i].numero > v2[a].numero){
-                    aux[0].numero = v2[i].numero;
-                    aux[0].nome = v2[i].nome;
-                    aux[0].cand = v2[i].cand;
-                    aux[0].secao = v2[i].secao;
+                    aux = v2[i];
                     
-                    v2[i].numero = v2[a].numero;
-                    v2[i].nome = v2[a].nome;
-                    v2[i].cand = v2[a].cand;
-                    v2[i].secao = v2[a].secao;
+                    v2[i] = v2[a];
                     
-                    v2[a].numero = aux[0].numero;
-                    v2[a].nome = aux[0].nome;
-                    v2[a].cand = aux[0].cand;
-                    v2[a].secao = aux[0].secao;
+                    v2[a] = aux;
                 }
             }
         }
@@ -183,6 +163,7 @@ public class Methods {
                 }
             }
         }
+        grava.close();
     }
     
     public void Estatistica(){

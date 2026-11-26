@@ -70,6 +70,17 @@ public class Methods {
     }
     
     public void Arquivo(Cidade[] cidade)throws IOException{
+        String arq = "Acidentes.txt";
+        BufferedWriter g = new BufferedWriter(new FileWriter(arq));
         
+        for (int i=0;i<cidade.length;i++){
+            g.write(Integer.toString(cidade[i].codCid));
+            g.newLine();
+            g.write(cidade[i].nomeCid);
+            g.newLine();
+            g.write(Integer.toString(cidade[i].acid));
+            g.newLine();
+        }
+        g.close();
     }
 }

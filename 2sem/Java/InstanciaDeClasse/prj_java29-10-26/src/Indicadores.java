@@ -17,12 +17,9 @@ public class Indicadores {
     
     public void MaiorMenor(Votacao[] votos){
         Votacao[] contagem = new Votacao[10];
-        Votacao[] aux = new Votacao[1];
+        Votacao aux = new Votacao();
         int sec=0; //identificando a seção para separar
         int eleitores=0;
-        
-        for (int i=0;i<10;i++){ contagem[i] = new Votacao(); }
-        aux[0] = new Votacao();
         
         for (int i=0;i<199;i++){
             if(votos[i].secao == votos[i+1].secao){
@@ -39,14 +36,11 @@ public class Indicadores {
         for (int i=0;i<10;i++){
             for (int a=0;a<10;a++){
                 if(contagem[i].candidato > contagem[a].candidato){
-                    aux[0].secao = contagem[i].secao;
-                    aux[0].candidato = contagem[i].candidato;
+                    aux = contagem[i];
                     
-                    contagem[i].secao = contagem[a].secao;
-                    contagem[i].candidato = contagem[a].candidato;
+                    contagem[i] = contagem[a];
                     
-                    contagem[a].secao = aux[0].secao;
-                    contagem[a].candidato = aux[0].candidato;
+                    contagem[a] = aux;
                 }
             }
         }
