@@ -19,7 +19,8 @@ public class GenericDao {
         // String da Conexão
         c = DriverManager.getConnection(
                 String.format("jdbc:jtds:sqlserver://%s:1433;databaseName=%s;"
-                        + "encrypt=true;trustServerCertificate=true;user=%s;password:%s;", host,dbName,user,senha));
+                        + "encrypt=true;trustServerCertificate=true;user=%s;password=%s;"
+                        ,host,dbName,user,senha));
         
         return c;
     }

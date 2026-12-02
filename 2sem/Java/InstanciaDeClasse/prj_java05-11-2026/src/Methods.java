@@ -119,7 +119,7 @@ public class Methods {
         for (int i=0;i<5;i++){
             for (int a=i+1;a<5;a++){
                 if (v1[i].numero > v1[a].numero){
-<<<<<<< HEAD
+
                     aux = v1[i];
                     
                     v1[i] = v1[a];
@@ -133,21 +133,6 @@ public class Methods {
                     v2[i] = v2[a];
                     
                     v2[a] = aux;
-=======
-                    aux[0] = v1[i];
-                    
-                    v1[i] = v1[a];
-                    
-                    v1[a] = aux[0];
-                }
-                
-                if (v2[i].numero > v2[a].numero){
-                    aux[0] = v2[i];
-                    
-                    v2[i] = v2[a];
-                    
-                    v2[a] = aux[0];
->>>>>>> b638e47e6656022297136e5c9b0406e5b3b6a63c
                 }
             }
         }
