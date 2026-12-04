@@ -25,10 +25,12 @@ public class Principal {
                 case 3: m.Agrupar(e);
                 break;
                 
-                case 4: m.Estatistica();
+                case 4: m.Estatistica(e);
                 break;
             }
         }
+        
+        // Remover
         for (int i=0;i<10;i++){
             System.out.printf("Nome: %s // Numero: %d // Secao: %d \n",e[i].nome,e[i].numero,e[i].secao);
         }

@@ -4,8 +4,9 @@ import javax.swing.*;
 public class Methods {
     int[] candidatos = new int[4];
     
-    int v1=0;
-    int v2=0;
+    Votos[] v1 = new Votos[5];
+    Votos[] v2 = new Votos[5];
+        
     boolean sec=false; // Validador da Seção
     boolean num=false; // Número de Eleitor repetido
 
@@ -23,7 +24,7 @@ public class Methods {
             
             e[i].numero = r.nextInt(1,15);
             e[i].nome = JOptionPane.showInputDialog("Informe o nome do Eleitor "+(i+1)+":");
-            e[i].numero = r.nextInt(1); // Integer.parseInt(JOptionPane.showInputDialog("Dê o número do Eleitor "+(i+1)+":"));
+            e[i].numero = r.nextInt(1,5000); // Integer.parseInt(JOptionPane.showInputDialog("Dê o número do Eleitor "+(i+1)+":"));
             e[i].secao = r.nextInt(1,11); // Integer.parseInt(JOptionPane.showInputDialog("Dê a seção do Eleitor "+(i+1)+" entre\n"
                                       //                              + "1,3,4,5,9 ou 10:"));
             
@@ -104,8 +105,6 @@ public class Methods {
         String agrupado = "Agrupado.txt";
         BufferedWriter grava = new BufferedWriter(new FileWriter(agrupado));
         
-        Votos[] v1 = new Votos[5];
-        Votos[] v2 = new Votos[5];
         Votos aux = new Votos();
         
         for (int i=0;i<5;i++){
@@ -144,8 +143,6 @@ public class Methods {
                 if (v1[i].cand > v2[a].cand){
                     grava.write(Integer.toString(v2[a].numero));
                     grava.newLine();
-                    grava.write(v2[a].nome);
-                    grava.newLine();
                     grava.write(Integer.toString(v2[a].cand));
                     grava.newLine();
                     grava.write(Integer.toString(v2[a].secao));
@@ -153,8 +150,6 @@ public class Methods {
                 }
                 else{
                     grava.write(Integer.toString(v1[a].numero));
-                    grava.newLine();
-                    grava.write(v1[a].nome);
                     grava.newLine();
                     grava.write(Integer.toString(v1[a].cand));
                     grava.newLine();
@@ -166,15 +161,40 @@ public class Methods {
         grava.close();
     }
     
-    public void Estatistica(){
+    public void Estatistica(Eleitor[] e){
+        Estatisticas est = new Estatisticas();
+        int opc = 0;
         
+        do{
+            opc = Integer.parseInt(JOptionPane.showInputDialog("Menu de Estatísticas:"));
+            
+            switch(opc){
+                case 1: est.Vencedor(candidatos);
+                    break;
+                    
+                case 2: est.Segundo(candidatos);
+                    break;
+                    
+                case 3: est.Brancos(candidatos);
+                    break;
+                    
+                case 4: est.Nulo(candidatos);
+                    break;
+                    
+                case 5: est.Eleitores(e);
+                    break;
+                    
+                case 6: est.Apurados(v1,v2);
+                    break;
+            }
+        }while(opc!=9);
     }
     
-    public void AreaVotacao(int e){
+    public void AreaVotacao(int e,int i){
         switch(e){
             case 1,3,4:
                 if(v1 < 5){
-                    v1++;
+                    v1[i]++;
                 } else{
                     System.out.println("A Votação 1 não aceita mais Eleitores (1, 3, 4).");
                     sec=false;
