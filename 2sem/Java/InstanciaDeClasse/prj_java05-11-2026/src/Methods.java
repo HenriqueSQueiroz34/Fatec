@@ -6,6 +6,8 @@ public class Methods {
     
     Votos[] v1 = new Votos[5];
     Votos[] v2 = new Votos[5];
+    int c1=0;
+    int c2=0;
         
     boolean sec=false; // Validador da Seção
     boolean num=false; // Número de Eleitor repetido
@@ -13,6 +15,38 @@ public class Methods {
     void Candidatos(){
         for (int i=0;i<candidatos.length;i++){
             candidatos[i] = 0;
+        }
+    }
+    
+    void Areas(){
+        for (int i=0;i<v1.length;i++){
+            v1[i] = new Votos();
+            v2[i] = new Votos();
+        }
+    }
+    
+    public void AreaVotacao(int e){
+        switch(e){
+            case 1,3,4:
+                if(c1 < 5){
+                    c1++;
+                } else {
+                    System.out.println("A Votação 1 não aceita mais Eleitores (1, 3, 4).");
+                    sec=false; 
+                }
+            break;
+
+            case 5,9,10: 
+                if(c2 < 5){
+                    c2++;
+                } else {
+                    System.out.println("A Votação 2 não aceita mais Eleitores (5, 9, 10).");
+                    sec=false;
+                }
+            break;
+            
+            default: sec=false;
+            break;
         }
     }
     
@@ -26,15 +60,15 @@ public class Methods {
             e[i].nome = JOptionPane.showInputDialog("Informe o nome do Eleitor "+(i+1)+":");
             e[i].numero = r.nextInt(1,5000); // Integer.parseInt(JOptionPane.showInputDialog("Dê o número do Eleitor "+(i+1)+":"));
             e[i].secao = r.nextInt(1,11); // Integer.parseInt(JOptionPane.showInputDialog("Dê a seção do Eleitor "+(i+1)+" entre\n"
-                                      //                              + "1,3,4,5,9 ou 10:"));
+                                            //                              + "1,3,4,5,9 ou 10:"));
             
             // Numero Eleitor
             for (int a=0;a<e.length;a++){
-                if (e[i].numero == e[a].numero){
+                if (e[i].numero == e[a].numero && i!=a){
                     num=true;
                 }
             }
-            /*
+            
             if (num){
                 do{
                     System.out.print("Número de Eleitor já existe.");
@@ -45,7 +79,7 @@ public class Methods {
                         }
                     }
                 } while(!num);
-            }*/
+            }
             
             // Seção
             for (int a=0;a<secoes.length;a++){
@@ -80,8 +114,11 @@ public class Methods {
     }
     
     public void Votacoes(Eleitor[] e) throws IOException{
+        // lógica de 1 código para 2 votações
         Candidatos();
+        Areas();
         
+        String arq = "";
         Votacao vota = new Votacao();
         int opc=0;
         
@@ -92,13 +129,20 @@ public class Methods {
                                                              + "9- Fim"));
             
             switch(opc){
-                case 1: vota.V1(e,candidatos);
+                case 1:
+                    arq = "Votacao1.txt";
+                    v1 = vota.Vota(e,candidatos,arq);
+                    System.out.println("Votação 1 registrada.");
                 break;
-                case 2: vota.V2(e,candidatos);
+                case 2: 
+                    arq = "Votacao1.txt";
+                    v2 = vota.Vota(e,candidatos,arq);
+                    System.out.println("Votação 2 registrada.");
+                break;
             }
         }while (opc!=9);
         
-        System.out.println("Votação 1 e 2 registradas.");
+        
     }
     
     public void Agrupar(Eleitor[] e) throws IOException{
@@ -106,13 +150,6 @@ public class Methods {
         BufferedWriter grava = new BufferedWriter(new FileWriter(agrupado));
         
         Votos aux = new Votos();
-        
-        for (int i=0;i<5;i++){
-            v1[i] = new Votos();
-            v2[i] = new Votos();
-            
-            // Aplicar lógica para adicionar os valores de cada secão?
-        }
         
         // Ordenação
         for (int i=0;i<5;i++){
@@ -137,7 +174,7 @@ public class Methods {
         }
         
         // Inserir no arquivo conjunto com merge sort
-        // o vetor ta nulo, corrige
+        // o vetor ta nulo
         for (int i=0;i<v1.length-1;i++){
             for (int a=0;a<v1.length-1-i;a++){
                 if (v1[i].cand > v2[a].cand){
@@ -159,6 +196,7 @@ public class Methods {
             }
         }
         grava.close();
+        System.out.println("Arquivo atualizado.");
     }
     
     public void Estatistica(Eleitor[] e){
@@ -166,7 +204,12 @@ public class Methods {
         int opc = 0;
         
         do{
-            opc = Integer.parseInt(JOptionPane.showInputDialog("Menu de Estatísticas:"));
+            opc = Integer.parseInt(JOptionPane.showInputDialog
+                        ("Menu de Estatísticas:\n"
+                        + "1- Vencedor\n"
+                        + "2- Segundo\n3- Brancos\n"
+                        + "4- Nulos\n5- Eleitores\n"
+                        + "6- Apurados\n9- Fim"));
             
             switch(opc){
                 case 1: est.Vencedor(candidatos);
@@ -188,30 +231,5 @@ public class Methods {
                     break;
             }
         }while(opc!=9);
-    }
-    
-    public void AreaVotacao(int e,int i){
-        switch(e){
-            case 1,3,4:
-                if(v1 < 5){
-                    v1[i]++;
-                } else{
-                    System.out.println("A Votação 1 não aceita mais Eleitores (1, 3, 4).");
-                    sec=false;
-                }
-            break;
-
-            case 5,9,10: 
-                if(v2 < 5){
-                    v2++;
-                } else{
-                    System.out.println("A Votação 2 não aceita mais Eleitores (5, 9, 10).");
-                    sec=false;
-                }
-            break;
-            
-            default: sec=false;
-            break;
-        }
     }
 }
