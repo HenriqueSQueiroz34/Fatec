@@ -47,16 +47,15 @@ public class Estatisticas {
         }
     }
     
-    void Apurados(Votos[] v1, Votos[] v2) {
+    void Apurados(Votos[] v1, Votos[] v2, int[] c) {
         
-        // Uso de < 3 pensando que, em caso de novo candidato, o nulo e branco ficam "colados"
         for (int i=0;i<v1.length;i++){
-            if (v1[i].cand < 3) {
+            if (v1[i].cand < c.length-1) {
                 System.out.printf("Votação 1 [%d]: %d %d %d\n",
                     i+1,v1[i].secao,v1[i].cand,v1[i].numero);
             }
             
-            if (v2[i].cand < 3) {
+            if (v2[i].cand < c.length-1) {
                 System.out.printf("Votação 2 [%d]: %d %d %d\n",
                     i+1,v2[i].secao,v2[i].cand,v2[i].numero);
             }

@@ -29,10 +29,5 @@ public class Principal {
                 break;
             }
         }
-        
-        // Remover
-        for (int i=0;i<10;i++){
-            System.out.printf("Nome: %s // Numero: %d // Secao: %d \n",e[i].nome,e[i].numero,e[i].secao);
-        }
     }
 }

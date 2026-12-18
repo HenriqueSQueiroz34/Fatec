@@ -25,7 +25,7 @@ public class Methods {
         }
     }
     
-    public void AreaVotacao(int e){
+    void AreaVotacao(int e){
         switch(e){
             case 1,3,4:
                 if(c1 < 5){
@@ -50,13 +50,21 @@ public class Methods {
         }
     }
     
+    void EscreveAgrupados(Votos[] v, int c, BufferedWriter grava) throws IOException{
+        grava.write(Integer.toString(v[c].numero));
+        grava.newLine();
+        grava.write(Integer.toString(v[c].cand));
+        grava.newLine();
+        grava.write(Integer.toString(v[c].secao));
+        grava.newLine();
+    }
+    
     public Eleitor[] Eleitores(Eleitor[] e){
         Random r = new Random();
         int[] secoes = {1,3,4,5,9,10};
         
         for (int i=0;i<e.length;i++){
             
-            e[i].numero = r.nextInt(1,15);
             e[i].nome = JOptionPane.showInputDialog("Informe o nome do Eleitor "+(i+1)+":");
             e[i].numero = r.nextInt(1,5000); // Integer.parseInt(JOptionPane.showInputDialog("Dê o número do Eleitor "+(i+1)+":"));
             e[i].secao = r.nextInt(1,11); // Integer.parseInt(JOptionPane.showInputDialog("Dê a seção do Eleitor "+(i+1)+" entre\n"
@@ -93,8 +101,8 @@ public class Methods {
             if (!sec){
             System.out.println("Informe uma seção válida.");
                 do{
-                    e[i].secao = Integer.parseInt(JOptionPane.showInputDialog("Dê a seção do Eleitor "+(i+1)+" entre\n"
-                                                                        + "1,3,4,5,9 ou 10:"));
+                    e[i].secao = r.nextInt(1,11); /* Integer.parseInt(JOptionPane.showInputDialog("Dê a seção do Eleitor "+(i+1)+" entre\n"
+                                                                        + "1,3,4,5,9 ou 10:"));*/
                     for (int a=0;a<secoes.length;a++){
                         if(e[i].secao == secoes[a]){
                             sec=true;
@@ -114,7 +122,7 @@ public class Methods {
     }
     
     public void Votacoes(Eleitor[] e) throws IOException{
-        // lógica de 1 código para 2 votações
+
         Candidatos();
         Areas();
         
@@ -131,70 +139,55 @@ public class Methods {
             switch(opc){
                 case 1:
                     arq = "Votacao1.txt";
-                    v1 = vota.Vota(e,candidatos,arq);
+                    v1 = vota.Vota1(v1,e,candidatos,arq);
                     System.out.println("Votação 1 registrada.");
                 break;
                 case 2: 
-                    arq = "Votacao1.txt";
-                    v2 = vota.Vota(e,candidatos,arq);
+                    arq = "Votacao2.txt";
+                    v2 = vota.Vota2(v2,e,candidatos,arq);
                     System.out.println("Votação 2 registrada.");
                 break;
             }
         }while (opc!=9);
-        
-        
     }
     
     public void Agrupar(Eleitor[] e) throws IOException{
         String agrupado = "Agrupado.txt";
         BufferedWriter grava = new BufferedWriter(new FileWriter(agrupado));
+        int[] contagem = new int[2];
         
-        Votos aux = new Votos();
-        
-        // Ordenação
-        for (int i=0;i<5;i++){
-            for (int a=i+1;a<5;a++){
-                if (v1[i].numero > v1[a].numero){
-
-                    aux = v1[i];
-                    
-                    v1[i] = v1[a];
-                    
-                    v1[a] = aux;
-                }
-                
-                if (v2[i].numero > v2[a].numero){
-                    aux = v2[i];
-                    
-                    v2[i] = v2[a];
-                    
-                    v2[a] = aux;
-                }
-            }
+        // caso aumente as áreas de votação
+        for (int i=0;i<contagem.length;i++){
+            contagem[i] = 0;
         }
         
-        // Inserir no arquivo conjunto com merge sort
-        // o vetor ta nulo
         for (int i=0;i<v1.length-1;i++){
-            for (int a=0;a<v1.length-1-i;a++){
-                if (v1[i].cand > v2[a].cand){
-                    grava.write(Integer.toString(v2[a].numero));
-                    grava.newLine();
-                    grava.write(Integer.toString(v2[a].cand));
-                    grava.newLine();
-                    grava.write(Integer.toString(v2[a].secao));
-                    grava.newLine();
-                }
-                else{
-                    grava.write(Integer.toString(v1[a].numero));
-                    grava.newLine();
-                    grava.write(Integer.toString(v1[a].cand));
-                    grava.newLine();
-                    grava.write(Integer.toString(v1[a].secao));
-                    grava.newLine();
+            for (int a=0;a<v1.length-1;a++){
+                
+                if (contagem[0] < v1.length && contagem[1] < v2.length){
+                    if (v1[contagem[0]].cand > v2[contagem[1]].cand){
+                        EscreveAgrupados(v1,contagem[0],grava);
+                        contagem[0]++;
+                    } 
+                    else {
+                        EscreveAgrupados(v2,contagem[1],grava);
+                        contagem[1]++;
+                    }
+                } else {
+                    
+                    if (contagem[0] == v1.length && contagem[1] < v2.length){
+                        EscreveAgrupados(v2,contagem[1],grava);
+                        contagem[1]++;
+                    }
+                    
+                    if (contagem[1] == v2.length && contagem[0] < v1.length){
+                        EscreveAgrupados(v1,contagem[0],grava);
+                        contagem[0]++;
+                    }
                 }
             }
         }
+        
         grava.close();
         System.out.println("Arquivo atualizado.");
     }
@@ -209,7 +202,8 @@ public class Methods {
                         + "1- Vencedor\n"
                         + "2- Segundo\n3- Brancos\n"
                         + "4- Nulos\n5- Eleitores\n"
-                        + "6- Apurados\n9- Fim"));
+                        + "6- Apurados\n"
+                        + "9- Fim"));
             
             switch(opc){
                 case 1: est.Vencedor(candidatos);
@@ -227,7 +221,7 @@ public class Methods {
                 case 5: est.Eleitores(e);
                     break;
                     
-                case 6: est.Apurados(v1,v2);
+                case 6: est.Apurados(v1,v2,candidatos);
                     break;
             }
         }while(opc!=9);
