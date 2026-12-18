@@ -1,13 +1,10 @@
 import java.io.*;
 import javax.swing.*;
-import Classes.Contas;
-import Classes.Movimento;
-import Classes.Atualizados;
 public class Principal {
-    public static void main(String[] args){
+    public static void main(String[] args) throws IOException{
         Contas[] c = new Contas[5];
         Movimento[] mo = new Movimento[10];
-        Atualizados[] a = new Atualizados[5];
+        Contas[] a = new Contas[5];
         Metodos me = new Metodos();
         int opc = 0;
         
@@ -18,9 +15,9 @@ public class Principal {
             mo[i] = new Movimento();
         }
         for (int i=0;i<a.length;i++){
-            a[i] = new Atualizados();
+            a[i] = new Contas();
         }
-        
+
         do{
             opc = Integer.parseInt(JOptionPane.showInputDialog("Menu Principal\n"
                                                     + "1- Cadastrar Contas Correntes\n"
@@ -32,13 +29,13 @@ public class Principal {
                 case 1: me.CadastrarConta(c);
                 break;
                 
-                case 2: me.CadastrarMovimento(mo);
+                case 2: me.CadastrarMovimento(c,mo);
                 break;
                 
-                case 3: me.AtualizarContas(a);
+                case 3: me.AtualizarContas(c,mo,a);
                 break;
                 
-                case 4: me.Consultar();
+                case 4: me.Consultar(c,mo,a);
                 break;
             }
         } while (opc!=9);

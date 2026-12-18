@@ -1,5 +1,3 @@
-package Classes;
-
 public class Movimento {
     int codConta;
     double valor;

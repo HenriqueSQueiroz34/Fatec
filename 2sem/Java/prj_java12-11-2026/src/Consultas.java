@@ -1,16 +1,12 @@
-import Classes.Atualizados;
-import Classes.Contas;
-import Classes.Movimento;
-
 public class Consultas {
-    public void Conta(){
+    public void Conta(Contas[] c){
         
     }
     
-    public void Movimento(){
+    public void Movimento(Movimento[] m){
         
     }
-    public void Atualizados(){
+    public void Atualizados(Contas[] a){
         
     }
 }
