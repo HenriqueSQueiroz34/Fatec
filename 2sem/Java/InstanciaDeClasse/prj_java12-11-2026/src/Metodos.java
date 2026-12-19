@@ -54,6 +54,7 @@ public class Metodos {
             g.write(Integer.toString(c[i].tipo));
             g.newLine();
         }
+        g.close();
         return c;
     }
     
@@ -68,8 +69,8 @@ public class Metodos {
         }
         
         for (int i=0;i<m.length;i++){
-            m[i].codConta = Integer.parseInt(
-                    JOptionPane.showInputDialog("Qual conta movimentar?\n"+contas));
+            m[i].codConta = c[r.nextInt(0,5)].cod; /*Integer.parseInt(
+                    JOptionPane.showInputDialog("Qual conta movimentar?\n"+contas));*/
             
             // Conta existe?
             for (int a=0;a<c.length;a++){
@@ -114,6 +115,7 @@ public class Metodos {
             g.write(Integer.toString(m[i].status));
             g.newLine();
         }
+        g.close();
         return m;
     }
     
@@ -137,6 +139,7 @@ public class Metodos {
                         
                         if (m[j].tipo == 2){
                             double lim=0;
+                            double sal=0.0;
                             
                             if (c[i].saldo < m[j].valor){
                                 switch (c[i].tipo){
@@ -153,26 +156,47 @@ public class Metodos {
                                         lim = c[i].limite + c[i].saldo;
                                     break;
                                 }
-                            }
-                            
-                            if (lim > m[j].valor && lim > 0){
+                            }else{
                                 switch (m[j].tipo){
                                     case 1:
                                         a[i].saldo += m[j].valor;
                                     break;
                                     
                                     case 2:
+                                        sal = a[i].saldo; // recuperação do valor original
                                         a[i].saldo -= m[j].valor;
-                                    break;
+                                        
+                                        if (a[i].saldo < 0.0){
+                                            switch (c[i].tipo){
+                                                // case 1: sem limite
+                                                case 2:
+                                                    lim = c[i].limite;
+                                                break;
 
+                                                case 3:
+                                                    lim = c[i].limite + (c[i].saldo*0.5);
+                                                break;
+
+                                                case 4:
+                                                    lim = c[i].limite + c[i].saldo;
+                                                break;
+                                            }
+                                        }
+                                    break;
                                 }
+                            }
+                            
+                            if (lim < m[j].valor && lim != 0){
+                                a[i].saldo = sal;
                             }
                         }
                     }
+                    Atualizados(g,a,i);
                 }
             }
-            Atualizados(g,a,i);
         }
+        System.out.println("Contas atualizadas.");
+        
         g.close();
         return a;
     }
@@ -183,8 +207,8 @@ public class Metodos {
         do{
             opc = Integer.parseInt(JOptionPane.showInputDialog("Consultar Cadastros\n"
                                                     + "1- Contas Correntes\n"
-                                                    + "2- Movimento\n"
-                                                    + "3- Atualizadas\n"
+                                                    + "2- Movimentos\n"
+                                                    + "3- Contas Atualizadas\n"
                                                     + "9- FIM"));
             switch(opc){
                 case 1: con.Conta(c);
