@@ -1,5 +1,7 @@
 public class Consultas {
     public void Conta(Contas[] c){
+        System.out.println("\nContas Cadastradas:");
+        
         for (int i=0;i<c.length;i++){
             ImprimirConta(c[i],i);
         }
@@ -20,6 +22,8 @@ public class Consultas {
     }
     
     public void Atualizados(Contas[] a){
+        System.out.println("\nContas Atualizadas:");
+        
         for (int i=0;i<a.length;i++){
             ImprimirConta(a[i],i);
         }
@@ -45,7 +49,7 @@ public class Consultas {
     
     void ImprimirConta(Contas c, int i){
         System.out.printf("Conta %d:\n"
-                        + "ID- %-d\n"
+                        + "ID- %d\n"
                         + "Nome- %s\n"
                         + "Saldo- R$ %.2f\n"
                         + "Limite- R$ %.2f\n"

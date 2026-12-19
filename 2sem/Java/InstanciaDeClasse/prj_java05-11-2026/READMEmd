@@ -1,0 +1,33 @@
+
+1.	Criar uma classe abstrata segundo:
+.......................................................................................  
+Estatística   
+.......................................................................................  
+CodigoCidade | NomeCidade | QtdAcidentes      
+int | String | int  
+.......................................................................................
+
+2.   ClassePrincipal
+
+3. Criar ClasseMetodos conforme:  
+**exibir em todos os campos: código, nome, quantidade**
+  - Cadastrar 10 registros a partir do método; - FCADRASTRAESTATISTICA (função);
+  - Consulta por quantidade de acidentes > 100 e < 500; - PQTDACIDENTES (procedimento);
+  - Consultar por:  
+    - PMAIORMENOR (procedimento);  
+    menor número de acidentes;  
+    maior número de acidentes;  
+  - Cidades com qtd de acidentes acima da média das 10 cidade  -PACIMA (procedimento);   
+
+<pre>
+...............................................
+| MENU ESTATÍSTICA                            |  
+...............................................
+| Estatísticas de acidentes em 2020           |  
+| 1 - Cadastro Estatística                    |  
+| 2 - Consulta por quantidade de acidentes    |  
+| 3 - Consulta por estatísticas de acidentes  |  
+| 4 - Acidentes acima da média das 10 cidades |  
+| 9 - Finaliza                                |  
+...............................................
+</pre>

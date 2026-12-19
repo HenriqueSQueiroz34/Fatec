@@ -4,16 +4,16 @@ import javax.swing.JOptionPane;
 public class Metodos {
     Random r = new Random();
     
-    void Atualizados(BufferedWriter g,Contas[] a,int i) throws IOException{
-        g.write(Integer.toString(a[i].cod));
+    void Atualizados(BufferedWriter g,Contas a) throws IOException{
+        g.write(Integer.toString(a.cod));
         g.newLine();
-        g.write(a[i].nomeCli);
+        g.write(a.nomeCli);
         g.newLine();
-        g.write(Double.toString(a[i].saldo));
+        g.write(Double.toString(a.saldo));
         g.newLine();
-        g.write(Double.toString(a[i].limite));
+        g.write(Double.toString(a.limite));
         g.newLine();
-        g.write(Integer.toString(a[i].tipo));
+        g.write(Integer.toString(a.tipo));
         g.newLine();
     }
     
@@ -32,8 +32,8 @@ public class Metodos {
             System.out.printf("Cadastrada a conta %d.\n",i+1);
         }
         
-        for (int i=0;i<c.length-1;i++){
-            for (int a=0;a<c.length-1;a++){
+        for (int i=0;i<c.length;i++){
+            for (int a=0;a<c.length;a++){
                 if (c[i].cod > c[a].cod){
                     aux = c[i];
                     c[i] = c[a];
@@ -72,7 +72,7 @@ public class Metodos {
             m[i].codConta = c[r.nextInt(0,5)].cod; /*Integer.parseInt(
                     JOptionPane.showInputDialog("Qual conta movimentar?\n"+contas));*/
             
-            // Conta existe?
+            /* Conta existe?
             for (int a=0;a<c.length;a++){
                 if (m[i].codConta == c[a].cod) 
                     break;
@@ -84,19 +84,17 @@ public class Metodos {
                         a=0;
                     }
                 }
-            }
+            }*/
             
             m[i].valor = r.nextDouble(1.0,3000.0);
             m[i].tipo = r.nextInt(1,3);
             m[i].status = r.nextInt(1,3);
             
-            
-            
             System.out.println("Movimentação registrada "+(i+1)+".");
         }
         
-        for (int i=0;i<m.length-1;i++){
-            for (int a=0;a<m.length-1;a++){
+        for (int i=0;i<m.length;i++){
+            for (int a=0;a<m.length;a++){
                 if (m[i].codConta > m[a].codConta){
                     aux = m[i];
                     m[i] = m[a];
@@ -124,14 +122,15 @@ public class Metodos {
         BufferedWriter g = new BufferedWriter(new FileWriter(arq));
         
         for (int i=0;i<c.length;i++){
+            
+            a[i].cod = c[i].cod;
+            a[i].nomeCli = c[i].nomeCli;
+            a[i].saldo = c[i].saldo;
+            a[i].limite = c[i].limite;
+            a[i].tipo = c[i].tipo;
+            
             for (int j=i;j<m.length;j++){
                 if (c[i].cod == m[j].codConta){
-                    // Lógica dos registros de movimentação
-                    a[i].cod = c[i].cod;
-                    a[i].nomeCli = c[i].nomeCli;
-                    a[i].saldo = c[i].saldo;
-                    a[i].limite = c[i].limite;
-                    a[i].tipo = c[i].tipo;
                     
                     if (m[j].tipo == 1){
                         break;
@@ -191,9 +190,9 @@ public class Metodos {
                             }
                         }
                     }
-                    Atualizados(g,a,i);
                 }
             }
+            Atualizados(g,a[i]);
         }
         System.out.println("Contas atualizadas.");
         
