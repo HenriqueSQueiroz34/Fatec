@@ -7,7 +7,7 @@ def main():
     ma:int = [[0]*4]*4
 
     for l in range(len(ma)):
-        for c in range(len(ma[l])):
+        for c in range(len(ma)):
             if (l == c):
                 ma [l][c] = val
                 val *= 4
